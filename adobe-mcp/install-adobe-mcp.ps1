@@ -84,16 +84,16 @@ Step "Registering MCP servers in Claude Desktop"
 $McpDir = Join-Path $InstallDir "mcp"
 Push-Location $McpDir
 
-$common = @("--with","fonttools","--with","python-socketio","--with","mcp",
+$common = @("--with","fonttools","--with","python-socketio","--with","mcp<2",
             "--with","requests","--with","websocket-client")
 
-uv run --with "mcp[cli]" mcp install @common --with numpy  ps-mcp.py
+uv run --with "mcp[cli]<2" mcp install @common --with numpy  ps-mcp.py
 Ok "Photoshop MCP registered"
-uv run --with "mcp[cli]" mcp install @common --with pillow pr-mcp.py
+uv run --with "mcp[cli]<2" mcp install @common --with pillow pr-mcp.py
 Ok "Premiere MCP registered"
-if ($useAE) { uv run --with "mcp[cli]" mcp install @common --with pillow ae-mcp.py; Ok "After Effects MCP registered" }
-if ($useAI) { uv run --with "mcp[cli]" mcp install @common --with pillow ai-mcp.py; Ok "Illustrator MCP registered" }
-if ($useID) { uv run --with "mcp[cli]" mcp install @common --with pillow id-mcp.py; Ok "InDesign MCP registered" }
+if ($useAE) { uv run --with "mcp[cli]<2" mcp install @common --with pillow ae-mcp.py; Ok "After Effects MCP registered" }
+if ($useAI) { uv run --with "mcp[cli]<2" mcp install @common --with pillow ai-mcp.py; Ok "Illustrator MCP registered" }
+if ($useID) { uv run --with "mcp[cli]<2" mcp install @common --with pillow id-mcp.py; Ok "InDesign MCP registered" }
 Pop-Location
 
 # Fix: use absolute path to uv (known Windows issue)
