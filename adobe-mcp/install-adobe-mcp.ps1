@@ -114,6 +114,14 @@ if (Test-Path $CfgFile) {
     $cfg = Get-Content $CfgFile -Raw | ConvertFrom-Json
     foreach ($p in $cfg.mcpServers.PSObject.Properties) {
         if ($p.Value.command -eq "uv") { $p.Value.command = $UvPath }
+        # Smart App Control blocks the unsigned mcp.exe shim - launch via python instead
+        $a = [System.Collections.ArrayList]@($p.Value.args)
+        for ($i = $a.Count - 2; $i -ge 0; $i--) {
+            if ($a[$i] -eq 'mcp' -and $a[$i+1] -eq 'run') {
+                $a.RemoveAt($i); $a.InsertRange($i, @('python','-c','from mcp.cli import app; app()')); break
+            }
+        }
+        $p.Value.args = @($a)
     }
     $json = $cfg | ConvertTo-Json -Depth 20
     $enc  = New-Object System.Text.UTF8Encoding($false)   # no BOM
