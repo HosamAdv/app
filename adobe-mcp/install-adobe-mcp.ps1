@@ -144,7 +144,7 @@ if (Test-Path $CfgFile) {
 # ---------------------------------------------------------------- 5. CEP (After Effects / Illustrator)
 if ($useAE -or $useAI) {
     Step "Setting up CEP extensions (After Effects / Illustrator)"
-    foreach ($v in 9..12) {
+    foreach ($v in 9..13) {
         $k = "HKCU:\Software\Adobe\CSXS.$v"
         New-Item -Path $k -Force | Out-Null
         Set-ItemProperty -Path $k -Name "PlayerDebugMode" -Value "1"
