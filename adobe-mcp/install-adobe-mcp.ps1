@@ -45,7 +45,14 @@ Step "Installing prerequisites"
 Ensure-Winget "Git.Git"                 "git"
 Ensure-Winget "OpenJS.NodeJS.LTS"       "node"
 Ensure-Winget "Python.Python.3.12"      "python"
-Ensure-Winget "astral-sh.uv"            "uv"
+if (Get-Command uv -ErrorAction SilentlyContinue) { Ok "uv already installed" }
+else {
+    Write-Host "    Installing uv (official installer) ..."
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex" | Out-Null
+    Refresh-Path
+    if (Get-Command uv -ErrorAction SilentlyContinue) { Ok "uv installed" }
+    else { throw "uv not found after install. Close PowerShell, reopen it, and run the script again." }
+}
 
 Step "Checking Claude Desktop"
 $ClaudeCfgDir = Join-Path $env:APPDATA "Claude"
@@ -89,6 +96,8 @@ $common = @("--with","fonttools","--with","python-socketio","--with","mcp<2",
 
 uv run --with "mcp[cli]<2" mcp install @common --with numpy  ps-mcp.py
 Ok "Photoshop MCP registered"
+uv run --with "mcp[cli]<2" mcp install @common --with numpy  ps-batch-play.py
+Ok "Photoshop Batch Play MCP registered"
 uv run --with "mcp[cli]<2" mcp install @common --with pillow pr-mcp.py
 Ok "Premiere MCP registered"
 if ($useAE) { uv run --with "mcp[cli]<2" mcp install @common --with pillow ae-mcp.py; Ok "After Effects MCP registered" }
