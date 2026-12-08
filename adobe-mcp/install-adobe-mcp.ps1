@@ -55,13 +55,21 @@ if (-not (Test-Path $ClaudeCfgDir)) {
 
 # ---------------------------------------------------------------- 2. Get adb-mcp
 Step "Downloading adb-mcp to $InstallDir"
+$ProxyDir = Join-Path $InstallDir "adb-proxy-socket"
+if ((Test-Path $InstallDir) -and -not (Test-Path $ProxyDir)) {
+    Warn "Incomplete copy found - removing and downloading again"
+    Remove-Item $InstallDir -Recurse -Force
+}
 if (Test-Path (Join-Path $InstallDir ".git")) {
     git -C $InstallDir pull --ff-only
     Ok "Updated existing copy"
 } else {
     git clone $RepoUrl $InstallDir
-    Ok "Cloned"
 }
+if (-not (Test-Path $ProxyDir)) {
+    throw "Download of adb-mcp failed. Check internet connection, then rerun."
+}
+Ok "adb-mcp ready"
 
 # ---------------------------------------------------------------- 3. Proxy
 Step "Installing proxy dependencies"
