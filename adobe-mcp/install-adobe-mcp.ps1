@@ -112,9 +112,12 @@ if (Test-Path $CfgFile) {
     Ok "Config patched (backup: claude_desktop_config.json.bak)"
 
     # Microsoft Store build of Claude Desktop reads config from its package folder
-    $pkg = Get-ChildItem "$env:LOCALAPPDATA\Packages" -Filter "Claude_*" -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($pkg) {
-        $dstDir = Join-Path $pkg.FullName "LocalCache\Roaming\Claude"
+    $dirs = @()
+    Get-ChildItem "$env:LOCALAPPDATA\Packages" -Filter "Claude_*" -ErrorAction SilentlyContinue |
+        ForEach-Object { $dirs += (Join-Path $_.FullName "LocalCache\Roaming\Claude") }
+    Get-ChildItem "$env:LOCALAPPDATA\Claude-Data" -Directory -ErrorAction SilentlyContinue |
+        ForEach-Object { $dirs += $_.FullName }
+    foreach ($dstDir in $dirs) {
         New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
         $dstFile = Join-Path $dstDir "claude_desktop_config.json"
         if (Test-Path $dstFile) {
@@ -125,7 +128,7 @@ if (Test-Path $CfgFile) {
         } else {
             [IO.File]::WriteAllText($dstFile, $json, $enc)
         }
-        Ok "Store version of Claude Desktop detected - config copied there"
+        Ok "Config also copied to $dstDir"
     }
 } else { Warn "Config file not created - open Claude Desktop once and rerun." }
 
