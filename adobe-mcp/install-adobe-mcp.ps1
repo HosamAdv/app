@@ -32,6 +32,7 @@ function Ensure-Winget($id, $cmd) {
 Step "Which Adobe apps do you want to connect?"
 $useAE = (Read-Host "    Photoshop + Premiere are always installed. Add After Effects? (y/n)") -eq "y"
 $useAI = (Read-Host "    Add Illustrator? (y/n)") -eq "y"
+$useID = (Read-Host "    Add InDesign? (y/n)") -eq "y"
 
 # ---------------------------------------------------------------- 1. Prerequisites
 Step "Checking winget"
@@ -92,6 +93,7 @@ uv run --with "mcp[cli]" mcp install @common --with pillow pr-mcp.py
 Ok "Premiere MCP registered"
 if ($useAE) { uv run --with "mcp[cli]" mcp install @common --with pillow ae-mcp.py; Ok "After Effects MCP registered" }
 if ($useAI) { uv run --with "mcp[cli]" mcp install @common --with pillow ai-mcp.py; Ok "Illustrator MCP registered" }
+if ($useID) { uv run --with "mcp[cli]" mcp install @common --with pillow id-mcp.py; Ok "InDesign MCP registered" }
 Pop-Location
 
 # Fix: use absolute path to uv (known Windows issue)
@@ -104,8 +106,27 @@ if (Test-Path $CfgFile) {
     foreach ($p in $cfg.mcpServers.PSObject.Properties) {
         if ($p.Value.command -eq "uv") { $p.Value.command = $UvPath }
     }
-    $cfg | ConvertTo-Json -Depth 20 | Set-Content $CfgFile -Encoding UTF8
+    $json = $cfg | ConvertTo-Json -Depth 20
+    $enc  = New-Object System.Text.UTF8Encoding($false)   # no BOM
+    [IO.File]::WriteAllText($CfgFile, $json, $enc)
     Ok "Config patched (backup: claude_desktop_config.json.bak)"
+
+    # Microsoft Store build of Claude Desktop reads config from its package folder
+    $pkg = Get-ChildItem "$env:LOCALAPPDATA\Packages" -Filter "Claude_*" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($pkg) {
+        $dstDir = Join-Path $pkg.FullName "LocalCache\Roaming\Claude"
+        New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
+        $dstFile = Join-Path $dstDir "claude_desktop_config.json"
+        if (Test-Path $dstFile) {
+            Copy-Item $dstFile "$dstFile.bak" -Force
+            $dst = Get-Content $dstFile -Raw | ConvertFrom-Json
+            $dst | Add-Member -NotePropertyName mcpServers -NotePropertyValue $cfg.mcpServers -Force
+            [IO.File]::WriteAllText($dstFile, ($dst | ConvertTo-Json -Depth 20), $enc)
+        } else {
+            [IO.File]::WriteAllText($dstFile, $json, $enc)
+        }
+        Ok "Store version of Claude Desktop detected - config copied there"
+    }
 } else { Warn "Config file not created - open Claude Desktop once and rerun." }
 
 # ---------------------------------------------------------------- 5. CEP (After Effects / Illustrator)
@@ -155,6 +176,7 @@ Write-Host @"
  3. UXP Developer Tools > File > Add Plugin:
       $InstallDir\uxp\ps\manifest.json   (Photoshop)
       $InstallDir\uxp\pr\manifest.json   (Premiere)
+      $InstallDir\uxp\id\manifest.json   (InDesign)
     Then click 'Load' for each.
 
  EVERY TIME you work (in this order):
