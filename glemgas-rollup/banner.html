@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Tajawal:wght@500;700;900&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:'Cairo',sans-serif}
+.b{position:relative;width:850px;height:2000px;overflow:hidden;background:#141315}
+.bg{position:absolute;inset:0;background:url(bg.webp) center top/auto 2000px no-repeat}
+.top{position:absolute;inset:0 0 auto 0;height:620px;background:linear-gradient(#0b0b0c 0%,rgba(11,11,12,.75) 55%,transparent)}
+.bok{position:absolute;border-radius:50%;filter:blur(14px);background:#3aa7ff;opacity:.45}
+.h{position:absolute;top:250px;width:100%;text-align:center;color:#fff}
+.h .k{font-size:44px;font-weight:600;color:#e9a25a;letter-spacing:0}
+.h h1{font-size:112px;white-space:nowrap;font-weight:900;line-height:1.05;margin-top:10px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.h h2{font-size:84px;font-weight:800;line-height:1.1;color:#f4f1ec}
+.h h2 span{color:#ff8a2b}
+.h p{margin-top:28px;font-family:'Tajawal';font-weight:500;font-size:38px;color:#d6d2cc}
+.oven{position:absolute;left:50%;transform:translateX(-50%);top:880px;width:770px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.75))}
+.glow{position:absolute;left:50%;top:1120px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,138,43,.38),transparent);mix-blend-mode:screen}
+.refl{position:absolute;left:50%;transform:translateX(-50%) scaleY(-1);top:1590px;width:770px;opacity:.13;-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 22%)}
+.shadow{position:absolute;left:50%;top:1570px;width:820px;height:50px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent)}
+.ic{position:absolute;top:1640px;left:40px;right:40px;display:flex;justify-content:space-between}
+.ic div{width:146px;text-align:center;color:#fff;font-family:'Tajawal';font-weight:700;font-size:23px;line-height:1.25}
+.ic svg{width:78px;height:78px;display:block;margin:0 auto 12px;stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ic .t{display:block;font-size:42px;font-weight:900;color:#ff8a2b;line-height:1}
+.logo{position:absolute;top:1835px;left:50%;transform:translateX(-50%);width:300px;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
+.it{position:absolute;top:1905px;width:100%;text-align:center;color:#bdb8b0;font-family:'Tajawal';font-size:22px;letter-spacing:.5px}
+.disc{position:absolute;bottom:22px;width:100%;text-align:center;color:#6d6963;font-size:15px;font-family:'Tajawal'}
+</style></head><body>
+<div class="b" id="banner">
+ <div class="bg"></div><div class="top"></div>
+ <div class="bok" style="width:70px;height:70px;left:60px;top:40px"></div>
+ <div class="bok" style="width:46px;height:46px;left:220px;top:90px;opacity:.35"></div>
+ <div class="bok" style="width:60px;height:60px;right:90px;top:30px"></div>
+ <div class="bok" style="width:38px;height:38px;right:250px;top:110px;opacity:.3;background:#ff9a4a"></div>
+ <div class="h">
+  <div class="k">صُنع في إيطاليا · GLEMGAS</div>
+  <h1>العزيمة كلها…</h1>
+  <h2>في <span>فرن واحد</span></h2>
+  <p>ذبيحة كاملة على السيخ، وستّ شعلات للباقي</p>
+ </div>
+ <div class="glow"></div>
+ <div class="shadow"></div>
+ <img class="refl" src="oven.png">
+ <img class="oven" src="oven.png">
+ <div class="ic">
+  <div><svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="10"/><path d="M32 8c4 6-2 8 2 14M22 12c3 5-1 7 2 11M42 12c3 5-1 7 2 11"/><path d="M14 50h36"/></svg>٦ شعلات<br>منها ٢ ووك</div>
+  <div><svg viewBox="0 0 64 64"><path d="M6 32h52"/><circle cx="8" cy="32" r="3"/><path d="M20 24c4-4 20-4 24 0s4 12 0 16-20 4-24 0-4-12 0-16z"/><path d="M50 18a16 16 0 0 1 0 28"/><path d="M50 46l-4 1 1-4"/></svg>شوّاية<br>دوّارة</div>
+  <div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="4"/><path d="M32 28c-2-8 2-14 10-14-1 7-4 11-10 14M36 32c8-2 14 2 14 10-7-1-11-4-14-10M32 36c2 8-2 14-10 14 1-7 4-11 10-14M28 32c-8 2-14-2-14-10 7 1 11 4 14 10"/><path d="M10 18a26 26 0 0 1 10-9M54 46a26 26 0 0 1-10 9"/></svg>مروحتين<br>توزيع متساوي</div>
+  <div><svg viewBox="0 0 64 64"><path d="M10 26h44l-5 24H15z"/><path d="M20 26v24M32 26v24M44 26v24M12 38h40"/><path d="M22 18c2-3-2-5 0-8M32 18c2-3-2-5 0-8M42 18c2-3-2-5 0-8"/></svg>Air Fryer<br>مدمج</div>
+  <div><svg viewBox="0 0 64 64"><path d="M32 6l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z"/></svg>صناعة<br>إيطالية</div>
+ </div>
+ <img class="logo" src="logo.png">
+ <div class="it">MADE IN ITALY</div>
+ <div class="disc">الصورة للتوضيح</div>
+</div>
+</body></html>
